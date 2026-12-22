@@ -22,6 +22,10 @@ use super::uid::UidGenerator;
 ///
 /// `current_scope_id` is the ID of current scope during traversal.
 /// `walk_*` functions update this field when entering/exiting a scope.
+///
+/// `current_hoist_scope_id` and `current_block_scope_id` are the scopes which a `var` / `let`
+/// added to the enclosing statement list is bound in. While visiting a function's parameters,
+/// that statement list is outside the function, so these are the scopes *containing* the function.
 pub struct TraverseScoping<'a> {
     scoping: Scoping,
     uid_generator: Option<UidGenerator<'a>>,

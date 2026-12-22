@@ -673,6 +673,29 @@ function h /* c */() {}
 
 An own-line comment before a function's `(` goes inside it, as Prettier does when there is a parameter to lead.
 
+## statement-body-comment-before-semicolon
+
+- Why: invariant
+- Pin: `tests/fixtures/js/semicolons/statement-body-comment-before-semicolon.js`
+
+```js
+// input
+if (a) b() // c
+; else d()
+
+// ours
+if (a) b(); // c
+else d();
+
+// prettier (first pass; its second pass produces ours)
+if (a)
+  b(); // c
+else d();
+```
+
+A line comment between a body and its `;` on a later line prints behind the `;`,
+where the next pass reads it as the whole statement's: it does not break the body onto its own line.
+
 ## conditional-type-extends-comments
 
 - Why: invariant
@@ -1174,7 +1197,7 @@ while a last-argument arrow prints the same under both.
 ## callee-arguments-gap-comment
 
 - Why: invariant
-- Pin: `tests/fixtures/js/calls/callee-opener-comment.js`, `tests/fixtures/ts/calls/callee-opener-comment.ts`
+- Pin: `tests/fixtures/js/calls/callee-opener-comment.js`, `tests/fixtures/ts/calls/callee-opener-comment.ts`, `tests/fixtures/ts/comments/class-heritage-type-arguments.ts`
 - Conformance:
   - `externals/prettier/js/last-argument-expansion/edge_case.js`
   - `externals/prettier/typescript/call/callee-comments.ts`
@@ -1212,6 +1235,7 @@ where the `(` no longer starts the own-line one's next line (a `-next-line` targ
 Its function declarations keep the same-line block comment outside (`function foo /* c */(a) {}`).
 Before `<`, Prettier glues an own-line comment back onto the callee's line (`foo// c` + `<T>(a)`); we keep it own-line.
 Before an optional call's `?.`, Prettier moves an own-line comment into the arguments as well; we keep it own-line.
+A superclass's type arguments follow the same rule (`class A extends B /* c */<C> {}`); Prettier moves a line-ending comment there behind them (`B<C> /* c */`).
 
 ## instantiation-expression-parens
 

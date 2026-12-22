@@ -100,7 +100,7 @@ impl<'a> ClassProperties<'a> {
             }
             block_scope_id
         };
-        ctx.scoping_mut().change_scope_parent_id(scope_id, Some(new_parent_id));
+        ctx.scoping.move_scope(scope_id, new_parent_id);
         let make_sloppy_mode = !ctx.scoping().scope_flags(new_parent_id).is_strict_mode();
         let flags = ctx.scoping_mut().scope_flags_mut(scope_id);
         *flags -= ScopeFlags::GetAccessor | ScopeFlags::SetAccessor;

@@ -225,6 +225,9 @@ impl<'a> ClassProperties<'a> {
             ctx,
         );
 
+        // Initializers may contain a direct `eval()`
+        ctx.scoping.propagate_direct_eval_of_expressions(&instance_inits, instance_inits_scope_id);
+
         // Insert instance initializers into constructor.
         // Create a constructor if there isn't one.
         match instance_inits_insert_location {
